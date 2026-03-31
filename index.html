@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全画面強制フィット</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: transparent; /* 背景色をなくす */
+            cursor: pointer;
+        }
+
+        #displayImage {
+            /* 画面の幅と高さに100%合わせる */
+            width: 100vw;
+            height: 100vh;
+            /* ↓ ここがポイント：縦横比を無視して画面ピッタリに広げる */
+            object-fit: fill; 
+            display: block;
+        }
+    </style>
+</head>
+<body onclick="toggleImage()">
+
+    <img id="displayImage" src="https://files.catbox.moe/twdeou.png" alt="Toggle Image">
+
+    <script>
+        const images = [
+            "https://files.catbox.moe/twdeou.png",
+            "https://files.catbox.moe/deb0id.png"
+        ];
+        
+        let currentIndex = 0;
+
+        function toggleImage() {
+            currentIndex = (currentIndex === 0) ? 1 : 0;
+            document.getElementById('displayImage').src = images[currentIndex];
+        }
+    </script>
+
+</body>
+</html>
